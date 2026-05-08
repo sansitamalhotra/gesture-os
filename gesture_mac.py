@@ -1,15 +1,15 @@
-import cv2
-import mediapipe as mp
-from mediapipe.tasks import python
-from mediapipe.tasks.python import vision
-import math
-import time
-from collections import deque
-from pynput.keyboard import Key, Controller
-import pyautogui
-import numpy as np
+import cv2 #computer vision library for webcam and drawing
+import mediapipe as mp #google's hand tracking library used for gesture recognition - AI
+from mediapipe.tasks import python #mediapipe's new task-based API for easier model loading and inference
+from mediapipe.tasks.python import vision #mediapipe's vision tasks for hand landmark detection
+import math #for geometric calculations in gesture classification like angle and distance between points
+import time #helps with implementing cooldowns for gestures to prevent rapid triggering of actions
+from collections import deque #used for maintaining a buffer of recent gestures to ensure stability before triggering actions
+from pynput.keyboard import Key, Controller #pynput library to simulate keyboard inputs based on recognized gestures, allowing control of the OS through hand movements
+import pyautogui #pyautogui is used for simulating mouse and keyboard actions, such as scrolling and media control, based on recognized gestures
+import numpy as np #used for creating and manipulating the drawing canvas where users can draw using hand gestures
 
-pyautogui.FAILSAFE = False
+pyautogui.FAILSAFE = False # disable pyautogui fail-safe to allow mouse control without restrictions (e.g., moving to a corner won't stop the program)
 keyboard = Controller()
 model_path = "hand_landmarker.task"
 
